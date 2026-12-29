@@ -15,10 +15,19 @@ but never in a real game over the internet. Keep a copy of your save. Do not rep
 
 **Written by Claude**, Anthropic's AI, with Claude Code, directed by Thue: the code, the tests and the documentation.
 
-## Use
-You need Linux (x86-64), Factorio 2.1.28, `gcc` and `make`. Only the host needs the library; the players use the normal game.
+## Compile
+You need Linux (x86-64), `git`, `gcc` and `make`; on Debian and Ubuntu: `sudo apt install git build-essential`. No other libraries are needed.
 
+    git clone https://github.com/Thue/factorio-background-join
+    cd factorio-background-join
     make
+
+This makes `background_join.so`. Compile it on the computer that hosts the game, or on one with the same or an older Linux distribution:
+made on a newer one, it may not load.
+
+## Use
+You need Factorio 2.1.28 for Linux. Only the host needs the library; the players use the normal game.
+
     ./factorio-background-join ~/factorio/bin/x64/factorio                          # then host as usual
     ./factorio-background-join ~/factorio/bin/x64/factorio --start-server map.zip
 
