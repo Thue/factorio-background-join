@@ -1,6 +1,6 @@
 # Notes
 
-State on 2026-12-29: works with 2.1.28, as an experiment. Not published anywhere, and not to be, until it is decided what to do with it.
+State on 2026-12-29: works with 2.1.28, as an experiment.
 What it does and its limits: `README.md`. This file: how the game works, why the library is as it is, what was tested.
 
 ## Why the game does not do this itself
@@ -50,7 +50,26 @@ All with `test/run.sh`, which compares a value that changes with the ticks in ev
 On the 319 MB map the player had the right map but did not catch up in more than three minutes: both games ran at about 38 updates/s on this computer.
 Vanilla, watched for a shorter time, had not caught up either.
 
-**Not tested:** real play over the internet, through Steam, three or more players, desync reports, mods other than the small one for the tests, too little memory.
+**Not tested:** real play over the internet, through Steam, more than 8 players, desync reports, mods other than the small one for the tests, too little memory.
+
+## Many players at once
+`test/many.sh` (first run `ONE=1 STAY=5 test/run.sh one`): 8 players join a new map within 0.8 s, 3 upload slots, slow upload.
+Vanilla: 7 saves, longest stop 167 ms. With the library: 7 saves, longest stop 9 ms. Everybody in after 8.4 and 8.3 s, no desync. One run each.
+
+## What the logs of real events show
+Two logs of 2.0.77 (June and October 2026), read with `test/mmp.py <log>` and `test/why.py <log>` (the latter is made for games 2 to 4 of the October log).
+Copies are in `private/`, which is not in git: they contain names and addresses of players. Do not publish them.
+
+October: four games, 268 join saves, 422 maps sent, about 136 s of stops in all.
+- Three starts with 71 to 76 players in the first 2 minutes: 22 to 28 saves, 2.6 to 3.2 s of stops, longest 0.22 s. 5 s to get in typically, 10 to 12 s for the slowest tenth.
+- **The game waits 10 ticks per player in the game between two join saves**, from 10 players on (at most 2700; seen in `applySynchronizerActions`, and the log agrees:
+  71 players, 720 ticks). That was 42 to 51% of the time to get in. The 20 upload slots were never all in use.
+  The library keeps this wait, so it helps against the stutter, not against the time to get in. Without pauses the wait may not be needed: an idea, not tried.
+- Joins later than 10 minutes: 106, 34, 29 and 9 of them, typical stop 0.47, 1.05, 1.00 and 0.63 s, together 53, 32, 28 and 6 s.
+
+## Plan
+Show it to the developers of Factorio, so that they build it in. What matters to them is the pause in normal multiplayer games, not the large events.
+Still to do: a video of a player joining a large map, vanilla and with the library.
 
 ## Another version of the game
 The library looks for functions by name and for places in them by their code, and does nothing if one is missing; it then names it.
