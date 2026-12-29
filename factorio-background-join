@@ -1,0 +1,6 @@
+#!/bin/bash
+# Starts Factorio with background saves for joining players.   factorio-background-join <path of the factorio program> [its options]
+here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+[ -x "$1" ] || { echo "usage: $0 <path>/bin/x64/factorio [options]"; exit 1; }
+[ -f "$here/background_join.so" ] || make -C "$here" || exit 1
+LD_PRELOAD="$here/background_join.so${LD_PRELOAD:+:$LD_PRELOAD}" exec "$@"
