@@ -15,8 +15,17 @@ but never in a real game over the internet. Keep a copy of your save. Do not rep
 
 **Written by Claude**, Anthropic's AI, with Claude Code, directed by Thue: the code, the tests and the documentation.
 
+## Download
+The compiled library is on the [releases page](https://github.com/Thue/factorio-background-join/releases). For version 0.1.0:
+
+    curl -LO https://github.com/Thue/factorio-background-join/releases/download/v0.1.0/factorio-background-join-0.1.0-linux-x64.tar.gz
+    tar xzf factorio-background-join-0.1.0-linux-x64.tar.gz
+    cd factorio-background-join-0.1.0-linux-x64
+
+Then go on with "Use". It needs no compiler, and should load on every Linux that can run the game.
+
 ## Compile
-You need Linux (x86-64), `git`, `gcc` and `make`; on Debian and Ubuntu: `sudo apt install git build-essential`. No other libraries are needed.
+Or compile it yourself. You need Linux (x86-64), `git`, `gcc` and `make`; on Debian and Ubuntu: `sudo apt install git build-essential`. No other libraries are needed.
 
     git clone https://github.com/Thue/factorio-background-join
     cd factorio-background-join
